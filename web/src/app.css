@@ -1,0 +1,144 @@
+tr.clickable { cursor: pointer; }
+.grid .cell { cursor: grab; user-select: none; }
+.grid .cell.over { box-shadow: inset 0 2px 0 var(--bs-primary); }
+.grid .grip { color: var(--bs-secondary-color); margin-right: .6rem; }
+.grid tr.row-off .cell { opacity: .5; }
+.grid td, .grid th { vertical-align: middle; }
+.mono { font-family: var(--bs-font-monospace); font-size: .875em; }
+.accordion-button:not(.collapsed) { box-shadow: none; }
+.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+.sort-arrow { display: inline-block; width: 1em; font-size: .7em; }
+
+/* "accent": Bootstrap has no accent colour, so define one (Bootstrap purple, lighter on dark) for badges and buttons. */
+:root {
+  --app-accent: #6f42c1; --app-accent-hover: #5a32a3; --app-accent-active: #4f2c93; --app-accent-rgb: 111, 66, 193;
+}
+[data-bs-theme="dark"] {
+  --app-accent: #8b66d9; --app-accent-hover: #9a7be0; --app-accent-active: #a78ae6; --app-accent-rgb: 139, 102, 217;
+}
+.text-bg-accent { color: #fff !important; background-color: var(--app-accent) !important; }
+.btn-accent {
+  --bs-btn-color: #fff; --bs-btn-bg: var(--app-accent); --bs-btn-border-color: var(--app-accent);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--app-accent-hover); --bs-btn-hover-border-color: var(--app-accent-hover);
+  --bs-btn-focus-shadow-rgb: var(--app-accent-rgb);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--app-accent-active); --bs-btn-active-border-color: var(--app-accent-active);
+  --bs-btn-disabled-color: #fff; --bs-btn-disabled-bg: var(--app-accent); --bs-btn-disabled-border-color: var(--app-accent);
+}
+
+/* Multi-episode files: rows sharing one link get a connecting bar; actions show on hover/focus. */
+.grid td.grouped { border-left: 3px solid var(--app-accent); }
+/* Transparent rather than hidden, so that the keyboard can still reach them. */
+.grid .cell-actions { opacity: 0; white-space: nowrap; }
+.grid .cell:hover .cell-actions, .grid .cell:focus-within .cell-actions { opacity: 1; }
+@media (hover: none) { .grid .cell-actions { opacity: 1; } }
+
+/* Bootstrap Icons, drawn as a CSS mask so they take the colour of the text around them.
+   They come from the bootstrap-icons package. */
+.bi-icon {
+  display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; background-color: currentColor;
+  -webkit-mask: var(--bi) center / contain no-repeat; mask: var(--bi) center / contain no-repeat;
+}
+.icon-film { --bi: url('@icons/film.svg'); }
+.icon-tv { --bi: url('@icons/tv.svg'); }
+.icon-circle-half { --bi: url('@icons/circle-half.svg'); }
+.icon-sun-fill { --bi: url('@icons/sun-fill.svg'); }
+.icon-moon-stars-fill { --bi: url('@icons/moon-stars-fill.svg'); }
+.icon-layout-sidebar { --bi: url('@icons/layout-sidebar.svg'); }
+.hero-icon {
+  display: inline-block; width: 5rem; height: 5rem; background-color: var(--app-accent);
+  -webkit-mask: url('@icons/collection-play-fill.svg') center / contain no-repeat;
+  mask: url('@icons/collection-play-fill.svg') center / contain no-repeat;
+}
+
+/* Home page features, after Bootstrap's "Features with title". */
+.feature-icon { width: 3rem; height: 3rem; }
+
+/* Per-episode quality select. */
+
+/* Sign in and sign up, after Bootstrap's sign-in example: one narrow centred column. */
+.auth-page { min-height: 100vh; display: flex; align-items: center; padding: 40px 0; }
+.form-signin { max-width: 330px; padding: 1rem; }
+.form-signin .form-floating:focus-within { z-index: 2; }
+/* The fields are stacked into one block: square the inner corners and overlap the borders. */
+.form-signin .stack-first { margin-bottom: -1px; border-bottom-right-radius: 0; border-bottom-left-radius: 0; }
+.form-signin .stack-middle { margin-bottom: -1px; border-radius: 0; }
+.form-signin .stack-last { border-top-left-radius: 0; border-top-right-radius: 0; }
+.auth-icon { width: 4rem; height: 4rem; }
+
+/* ------------------------------------------------------------------ themes */
+/* The page and the raised main panel have their own colours in each theme. Bootstrap's body colour is
+   set to the panel's, because nearly everything (tables, fields, accordions) sits on the panel. */
+:root, [data-bs-theme="light"] {
+  --app-bg: #fafafa;
+  --app-panel: #ffffff;
+  --app-panel-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .06);
+  --bs-body-bg: #ffffff; --bs-body-bg-rgb: 255, 255, 255;
+}
+[data-bs-theme="dark"] {
+  --app-bg: #171717;
+  --app-panel: #000000;
+  --app-panel-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 8px 24px rgba(0, 0, 0, .5);
+  --bs-body-bg: #000000; --bs-body-bg-rgb: 0, 0, 0;
+}
+body { background-color: var(--app-bg); }
+
+/* ------------------------------------------------------------------ layout */
+/* A transparent sidebar on the left, and a raised panel with the navbar and the page. */
+.app-shell { display: flex; min-height: 100vh; }
+.app-sidebar {
+  flex: 0 0 15rem; width: 15rem; height: 100vh; position: sticky; top: 0;
+  display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem 1rem; background: transparent;
+}
+.sidebar-brand {
+  padding: 0 .75rem; font-size: 1.25rem; font-weight: 600; text-decoration: none; color: var(--bs-emphasis-color);
+}
+.app-sidebar .nav-link { padding: .5rem .75rem; border-radius: .5rem; color: var(--bs-secondary-color); }
+.app-sidebar .nav-link:hover { color: var(--bs-emphasis-color); }
+.theme-item { display: flex; align-items: center; gap: .6rem; margin-top: auto; border: 0; background: transparent; text-align: start; }
+.app-sidebar .nav-link.active { font-weight: 500; color: var(--bs-emphasis-color); background-color: var(--bs-secondary-bg); }
+
+/* The panel fills the height of the viewport (less its margin) and grows with its content. */
+.app-main {
+  flex: 1 1 auto; min-width: 0; min-height: calc(100vh - 2rem); margin: 1rem 1rem 1rem 0;
+  display: flex; flex-direction: column;
+  background-color: var(--app-panel); border-radius: 1rem; box-shadow: var(--app-panel-shadow);
+}
+/* Transparent, so the panel shows through; the blur keeps it readable over content that scrolls beneath. */
+.app-navbar { padding: .75rem 1.5rem; background-color: transparent; border-radius: 1rem 1rem 0 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.app-content { flex: 1 1 auto; width: 100%; max-width: 1200px; margin-inline: auto; padding: 1rem 2rem 2rem; }
+
+.sidebar-toggle {
+  width: 2.5rem; height: 2.5rem; padding: 0; font-size: 1.15rem;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Wide screens: the button hides the sidebar, and the panel takes its place. */
+@media (min-width: 768px) {
+  .app-sidebar { transition: margin-left .2s ease, visibility .2s; }
+  .app-main { transition: margin-left .2s ease; }
+  .app-shell.sidebar-collapsed .app-sidebar { margin-left: -15rem; visibility: hidden; }
+  .app-shell.sidebar-collapsed .app-main { margin-left: 1rem; }
+}
+
+/* Narrow screens: the sidebar waits off screen, and the button slides it in over the page. It needs a
+   background then (the page's), because the page shows behind it. */
+@media (max-width: 767.98px) {
+  .app-sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1040; flex: none; width: 15rem; height: auto;
+    background-color: var(--app-bg); box-shadow: var(--app-panel-shadow);
+    transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s;
+  }
+  .app-shell.sidebar-open .app-sidebar { transform: none; visibility: visible; }
+  .app-backdrop { position: fixed; inset: 0; z-index: 1035; background-color: rgba(0, 0, 0, .45); }
+  .app-main { margin: .75rem; min-height: calc(100vh - 1.5rem); }
+  .app-content { padding: 1rem 1rem 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar, .app-main { transition: none; }
+}
+
+/* Screens without the sidebar (sign-in and loading) have the theme button floating instead. */
+.theme-switch {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; width: 2.5rem; height: 2.5rem; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem;
+}

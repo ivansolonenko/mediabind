@@ -1,0 +1,89 @@
+{
+  "formats": {
+    "movie": {
+      "folder": "{Movie Title} ({Release Year})",
+      "file": "{Movie Title} ({Release Year}) {Quality Full}"
+    },
+    "show": {
+      "folder": "{Series TitleYear}",
+      "season": "Season {season:00}",
+      "singleEpisode": "{Series Title} - S{season:00}E{episode:00} - {Episode Title}",
+      "multiEpisode": {
+        "part": "-E{episode:00}",
+        "range": false
+      }
+    }
+  },
+  "qualities": [
+    "SDTV",
+    "WEBRip-480p",
+    "WEBDL-480p",
+    "DVD",
+    "Bluray-480p",
+    "HDTV-720p",
+    "WEBRip-720p",
+    "WEBDL-720p",
+    "Bluray-720p",
+    "HDTV-1080p",
+    "WEBRip-1080p",
+    "WEBDL-1080p",
+    "Bluray-1080p",
+    "Bluray-1080p Remux",
+    "HDTV-2160p",
+    "WEBRip-2160p",
+    "WEBDL-2160p",
+    "Bluray-2160p",
+    "Bluray-2160p Remux",
+    "Raw-HD"
+  ],
+  "idPrefixes": {
+    "show": [
+      "ImdbId",
+      "TvdbId",
+      "TmdbId",
+      "TvMazeId"
+    ],
+    "movie": [
+      "ImdbId",
+      "TmdbId",
+      "TvdbId"
+    ]
+  },
+  "sample": {
+    "show": {
+      "title": "The Lantern Coast",
+      "year": 2019,
+      "quality": "WEBDL-1080p",
+      "seriesId": [
+        "",
+        ""
+      ],
+      "season": 1,
+      "episode": 1,
+      "episodeTitle": "Low Tide",
+      "file": "e1.mkv"
+    },
+    "movie": {
+      "title": "Paper Harbor",
+      "year": 2021,
+      "quality": "Bluray-1080p",
+      "movieId": [
+        "",
+        ""
+      ],
+      "file": "paper-harbor.mkv"
+    }
+  },
+  "preview": {
+    "movie": {
+      "folder": "Paper Harbor (2021)",
+      "file": "Paper Harbor (2021) Bluray-1080p.mkv"
+    },
+    "show": {
+      "folder": "The Lantern Coast (2019)",
+      "season": "Season 01",
+      "singleEpisode": "The Lantern Coast - S01E01 - Low Tide.mkv",
+      "multiEpisode": "The Lantern Coast - S01E01-E02-E03 - Low Tide + Episode Title 2 + Episode Title 3.mkv"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+# Install this file and mediabind.volume into ~/.config/containers/systemd/ (rootless),
+# then: systemctl --user daemon-reload && systemctl --user start mediabind
+#
+# Image: ghcr.io/ivansolonenko/mediabind:<version> (releases ship this file with Image= already set),
+# or build locally:  podman build -t localhost/mediabind:latest -f Containerfile .
+
+[Unit]
+Description=MediaBind - manual media file binder
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/mediabind:latest
+ContainerName=mediabind
+
+# Media mount. Symlinks are relative, so every path they touch must live under this mount.
+# CHANGE the host path to your media directory.
+Volume=/srv/media:/data
+
+# The database (the link ledger and the account, in SQLite) lives on a volume of its own,
+# created from mediabind.volume. Keep it on local storage, not on a network mount.
+Volume=mediabind.volume:/var/lib/mediabind
+
+# Behind a reverse proxy that you control and that sets X-Forwarded-Proto and
+# X-Forwarded-For, uncomment this so the session cookie gets the Secure flag over
+# HTTPS and sign-in attempts are counted per real client. Never set it without a proxy.
+#Environment=TRUST_PROXY=1
+
+# Hardening: the image filesystem is read-only; only the two mounts are writable.
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+# Avoids a recursive SELinux relabel of a large media tree. If you'd rather keep
+# SELinux confinement, remove this line and use ":z" on the Volume instead.
+SecurityLabelDisable=true
+
+# Run as your own uid so files/links in /data keep your ownership (rootless podman).
+# CHANGE 1000 to the owner of the media directory.
+UserNS=keep-id:uid=1000,gid=1000
+User=1000:1000
+
+# Bind to localhost only; put a reverse proxy in front if you need remote access.
+PublishPort=127.0.0.1:8080:8080
+
+# "CMD" prefix = exec form. Without it Podman wraps the command in /bin/sh, which distroless lacks.
+HealthCmd=CMD /app/mediabind -healthcheck
+HealthInterval=30s
+HealthTimeout=5s
+HealthRetries=3
+
+[Service]
+Restart=always
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target

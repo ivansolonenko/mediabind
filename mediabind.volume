@@ -1,0 +1,21 @@
+# Sample Quadlet unit for the database volume: the link ledger and the account.
+#
+# Install it next to mediabind.container, then:
+#   systemctl --user daemon-reload
+# mediabind.container refers to it as "mediabind.volume", so Quadlet creates the
+# volume before the service starts.
+#
+# Keep this volume on local storage. SQLite does not belong on a network mount.
+# The database holds the password hash of the account: treat the volume, and any
+# backup of it, as a secret.
+#
+# No User= or Group= is set on purpose: a rootless Podman volume belongs to the user who
+# runs it, and mediabind.container maps that user to the container's uid with
+# UserNS=keep-id, so the service can write to it.
+#
+# Backup (stop the service first, so the database is one complete file):
+#   systemctl --user stop mediabind
+#   podman volume export mediabind -o mediabind.tar
+#   systemctl --user start mediabind
+[Volume]
+VolumeName=mediabind
